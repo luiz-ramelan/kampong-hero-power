@@ -1,0 +1,921 @@
+# KAMPONG HERO — REPLIT MASTER BUILD PROMPT
+## Singapore's Neighbourhood Skills Marketplace
+
+Build a polished, mobile-first web application called **Kampong Hero**, a community-powered neighbourhood micro-help marketplace connecting Singapore HDB residents who need everyday practical assistance with skilled, trusted neighbours.
+
+**Tagline:** Your Neighbourhood. Your Skills. Your Heroes.
+
+**Product philosophy:** Revive the spirit of kampong — neighbours helping neighbours — through a modern, trusted and gamified digital platform.
+
+This is a hackathon MVP. The priority is a working, visually impressive, end-to-end demonstration, not production infrastructure.
+
+---
+
+# 1. MVP SCOPE & TECHNOLOGY
+
+## Technology stack
+
+Use:
+- React + TypeScript
+- Vite
+- Tailwind CSS
+- Lucide React icons
+- Leaflet + React Leaflet
+- OpenStreetMap tiles
+- Local JSON/TypeScript seed data
+- LocalStorage for persistence
+
+## Strict implementation constraints
+
+This must be achievable within approximately 2 hours.
+
+DO NOT implement:
+- Real authentication.
+- Real Singpass integration.
+- Real payment processing.
+- Complicated backend infrastructure.
+- External API integrations requiring API keys.
+- Complex database setup.
+- Real-time WebSockets.
+
+Instead:
+- Use a top navigation Role Switcher.
+- Simulate verification using a clearly labelled demo badge.
+- Use local application state.
+- Persist interactions using LocalStorage.
+- Use deterministic local matching logic.
+- Use simulated walking distances.
+- Make every important button and interaction functional.
+
+The application must be deployable with a working public Replit URL.
+
+**Critical:** Do not stop after generating a static dashboard. Build the actual interactive experience with working state transitions.
+
+---
+
+# 2. APPLICATION STRUCTURE
+
+Create two distinct experiences accessible through a persistent top navigation switcher:
+
+[ Resident View ] [ Hero Dashboard ]
+
+Switching between roles must preserve the same underlying application data.
+
+## A. RESIDENT VIEW
+
+The Resident View is for people looking for practical help from neighbours.
+
+### Header
+
+Include:
+- Kampong Hero logo.
+- Location selector: Bishan, Toa Payoh, Ang Mo Kio.
+- Resident / Hero role switcher.
+- Notification icon with unread count.
+- Profile avatar.
+
+### Welcome section
+
+Display:
+
+"Good evening, neighbour!"
+
+"Need a hand? There's probably a Hero just around your block."
+
+Primary CTA: Find a Neighbour to Help.
+
+### Neighbourhood discovery
+
+Create an interactive split-view layout.
+
+Desktop:
+- Interactive Singapore neighbourhood map.
+- Hero cards/list panel.
+
+Mobile:
+- Hero list as the primary view.
+- Toggle between List and Map.
+- Full-screen map when selected.
+- Responsive profile drawers or bottom sheets.
+
+Map configuration:
+- Centre: Bishan / Toa Payoh.
+- Coordinates: 1.3521, 103.8498.
+- Use OpenStreetMap tiles with attribution.
+- Display 7 pre-seeded Hero markers.
+- Custom markers with skill category icons.
+- Highlight available Heroes using subtle pulsing indicators.
+- Clicking a map marker opens its Hero profile.
+- Clicking a Hero card highlights its corresponding map marker.
+- Display approximate distance labels.
+
+### Discovery filters
+
+Implement functional filters:
+
+Skill categories:
+- All Skills.
+- Plumbing.
+- Wi-Fi & Network.
+- Electronics.
+- Computer & Laptop.
+- Digital & Admin.
+
+Additional filter:
+- Available Now Only.
+
+Sort options:
+- Nearest.
+- Highest Rated.
+- Most Experienced.
+
+---
+
+# 3. HERO PROFILE EXPERIENCE
+
+Clicking a Hero card or map marker opens a polished profile drawer/modal.
+
+### Hero identity
+
+Display:
+- Profile avatar.
+- Name.
+- HDB block and estate.
+- Mock "Singpass Verified" badge.
+- Availability status.
+
+Important: This is a simulated demo indicator, NOT actual Singpass verification.
+
+### Reputation
+
+Display:
+- Star rating.
+- Total neighbours helped.
+- Current rank.
+- Total XP.
+- Progress towards next rank.
+
+### Skills and badges
+
+Display:
+- Earned skill badges.
+- Special achievement badges.
+- Featured badge selected by the Hero.
+
+### Availability
+
+Examples:
+- Available Now · Until 9:30 PM.
+- Weekdays · 7 PM – 9 PM.
+- Weekends · 10 AM – 4 PM.
+
+### Mini portfolio
+
+Show 2–3 previous completed jobs.
+
+Each portfolio entry contains:
+- Problem description.
+- Solution provided.
+- Before / After tags.
+- Neighbour thank-you note.
+- Skill category.
+
+### Primary CTA
+
+"Request This Hero"
+
+Secondary CTA:
+"View Other Nearby Heroes"
+
+---
+
+# 4. HERO DASHBOARD
+
+The Hero Dashboard represents a neighbour offering their practical skills.
+
+### Welcome panel
+
+"Hello, [Hero Name]!"
+
+"You're making your neighbourhood better, one fix at a time."
+
+### Dashboard statistics
+
+Display:
+- Total neighbours helped.
+- Average star rating.
+- Current Hero XP.
+- Current rank.
+- Active requests.
+
+### Availability control
+
+Implement:
+- Online / Offline toggle.
+- Current availability status.
+- Availability schedule.
+
+Changes must immediately reflect in Resident View.
+
+### Incoming help requests
+
+Display incoming requests as cards.
+
+Each card contains:
+- Resident name.
+- Approximate HDB block.
+- Requested skill.
+- Short problem description.
+- Urgency.
+- Time posted.
+- Approximate walking distance.
+
+Actions:
+- Accept & Earn +10 Hero XP.
+- Decline.
+
+On acceptance:
+- Change request status to Accepted.
+- Update Resident View.
+- Display a confirmation notification.
+- Prevent another Hero from accepting the same request.
+
+### My Skills & Portfolio
+
+Allow Heroes to:
+- View earned skill badges.
+- View badge progress.
+- Select a featured badge.
+- Add a new portfolio entry.
+- Enter completed-fix descriptions.
+- Select a skill category.
+- Add before/after descriptions.
+- Add a simulated neighbour thank-you note.
+
+New portfolio entries must immediately appear on the public Hero profile.
+
+---
+
+# 5. COMPLETE HELP REQUEST & MATCHING WORKFLOW
+
+This is the most important product feature.
+
+The complete Resident → Hero → Resident journey must work.
+
+## Step 1: Resident creates a request
+
+Clicking "Request This Hero" opens a simple form.
+
+Fields:
+
+**Skill Needed**
+- Plumbing.
+- Wi-Fi & Network.
+- Electronics.
+- Computer & Laptop.
+- Digital & Admin.
+
+**What do you need help with?**
+
+Short text description.
+
+Example:
+"My kitchen tap keeps leaking. Need someone to take a look."
+
+**When do you need help?**
+- Now.
+- Today.
+- This Weekend.
+
+CTA: "Find My Kampong Hero"
+
+## Step 2: Matching experience
+
+After submission:
+- Show a short matching animation.
+- Identify Heroes with the relevant skill.
+- Prioritise available Heroes.
+- Show ratings, distance and availability.
+- Allow residents to select a Hero.
+
+Use deterministic local matching logic.
+
+Do not require external APIs.
+
+## Step 3: Hero accepts
+
+Switch to Hero Dashboard.
+
+The incoming request should appear automatically.
+
+Hero clicks:
+"Accept & Earn +10 Hero XP"
+
+Update request status to Accepted.
+
+## Step 4: Resident receives confirmation
+
+Switch back to Resident View.
+
+Display:
+- Assigned Hero.
+- Accepted request status.
+- Hero profile summary.
+- Confirmation notification.
+
+## Step 5: Complete the request
+
+Hero marks the request as Completed.
+
+Update:
+- Request history.
+- Hero XP.
+- Neighbours helped.
+- Skill category completion count.
+- Badge progress.
+- Rank progression.
+- Resident request history.
+
+Show a thank-you/review interaction.
+
+### Request lifecycle
+
+Support these statuses:
+
+1. Open.
+2. Accepted.
+3. Completed.
+4. Cancelled.
+
+All status changes must be synchronised across both roles.
+
+Prevent duplicate acceptance and duplicate XP awards.
+
+---
+
+# 6. EXPANDED HERO GAMIFICATION SYSTEM
+
+Gamification is a core differentiator of Kampong Hero.
+
+Make it engaging but meaningful.
+
+Use three separate reputation indicators:
+
+1. Hero Rank — Long-term community contribution.
+2. Skill Badges — Experience across specific skills.
+3. Reviews — Quality and trustworthiness.
+
+Do not treat XP alone as proof of skill.
+
+## A. SEVEN HERO RANK TIERS
+
+Create the following progression system:
+
+| Rank | Completed Helps | XP Milestone |
+|---|---:|---:|
+| Kopitiam Helper | 0–4 | 0 |
+| Friendly Neighbour | 5–9 | 50 |
+| Block Buddy | 10–19 | 100 |
+| Block Guardian | 20–34 | 250 |
+| Estate Champion | 35–49 | 450 |
+| Kampong Legend | 50–99 | 700 |
+| Kampong Icon | 100+ | 1,200 |
+
+Each rank should have:
+- Unique icon.
+- Distinctive colour.
+- Short description.
+- Rank badge.
+- Progression bar.
+- Unlock celebration.
+
+Suggested rank descriptions:
+
+**Kopitiam Helper**
+Every neighbourhood journey starts somewhere.
+
+**Friendly Neighbour**
+A familiar face people can count on.
+
+**Block Buddy**
+The go-to helper around the block.
+
+**Block Guardian**
+A trusted problem-solver in the estate.
+
+**Estate Champion**
+Known across the neighbourhood for helping others.
+
+**Kampong Legend**
+A respected community hero.
+
+**Kampong Icon**
+An inspiration to the entire community.
+
+Rules:
+- Rank progression is based on cumulative completed-help milestones.
+- XP is tracked separately.
+- Rank never decreases.
+- A completed request only counts once.
+- Only completed requests contribute to rank progression.
+- Show the next rank and progress.
+
+## B. FIFTEEN SKILL BADGES
+
+Create three proficiency tiers for each of five skill categories.
+
+Each badge should have:
+- Unique icon.
+- Custom colour.
+- Badge name.
+- Skill description.
+- Unlock requirement.
+- Bronze / Silver / Gold appearance.
+
+### Plumbing
+
+1. Bronze: Tap Tamer.
+2. Silver: Pipe Whisperer.
+3. Gold: Plumbing Pro.
+
+### Wi-Fi & Network
+
+1. Bronze: Wi-Fi Buddy.
+2. Silver: Signal Sifu.
+3. Gold: Network Ninja.
+
+### Electronics
+
+1. Bronze: Circuit Scout.
+2. Silver: Spark Doctor.
+3. Gold: Circuit Master.
+
+### Computer & Laptop
+
+1. Bronze: Tech Buddy.
+2. Silver: Byte Medic.
+3. Gold: Digital Wizard.
+
+### Digital & Admin
+
+1. Bronze: Phone Pal.
+2. Silver: Singpass Kaki.
+3. Gold: Digital Guru.
+
+### Badge unlocking thresholds
+
+| Level | Completed Category Tasks | XP Reward |
+|---|---:|---:|
+| Bronze | 1 | +10 XP |
+| Silver | 5 | +25 XP |
+| Gold | 15 | +50 XP |
+
+Award each badge only once.
+
+Badge progress must update automatically when a request is completed.
+
+## C. TEN SPECIAL ACHIEVEMENT BADGES
+
+These achievements are independent of skill categories.
+
+1. **Early Bird**
+   - Complete 5 requests before 9 AM.
+
+2. **Night Owl**
+   - Complete 5 requests after 7 PM.
+
+3. **Weekend Warrior**
+   - Complete 10 weekend requests.
+
+4. **First Responder**
+   - Accept and complete 5 urgent requests.
+
+5. **People's Champion**
+   - Receive 10 five-star reviews.
+
+6. **Neighbourhood Ambassador**
+   - Help residents in Bishan, Toa Payoh and Ang Mo Kio.
+
+7. **Helping Hand**
+   - Complete requests across all five skill categories.
+
+8. **Super Connector**
+   - Help at least 3 different residents.
+
+9. **Consistent Hero**
+   - Complete at least one task per week for 4 consecutive weeks.
+
+10. **Kampong Spirit**
+    - Complete 25 successful requests.
+
+Special achievement rewards:
+- +20 XP per achievement.
+- Unique achievement icon.
+- Unlock celebration.
+- Achievement description.
+
+Use simulated historical completion timestamps for seeded demo achievements.
+
+## D. XP ECONOMY
+
+Implement the following rewards:
+
+| Activity | XP |
+|---|---:|
+| Complete a help request | +10 |
+| First successful task in a new skill category | +10 bonus |
+| Receive a five-star review | +5 |
+| Unlock Bronze skill badge | +10 |
+| Unlock Silver skill badge | +25 |
+| Unlock Gold skill badge | +50 |
+| Unlock special achievement | +20 |
+
+Important:
+- Award XP only once per event.
+- Prevent duplicate rewards.
+- Track XP transactions.
+- Do not award XP simply for accepting a request.
+- Show a clear XP breakdown after completing a task.
+
+## E. HERO ACHIEVEMENTS PAGE
+
+Create a dedicated "My Achievements" section in Hero Dashboard.
+
+Display:
+
+**Hero Progress**
+- Current rank.
+- Total XP.
+- Completed helps.
+- Progress to next rank.
+
+**Skill Collection**
+- All 15 skill badges.
+- Earned badges in full colour.
+- Locked badges in muted grey.
+- Progress bars towards each badge.
+
+**Special Achievements**
+- All 10 achievement badges.
+- Earned and locked states.
+- Achievement requirements.
+- Progress indicators.
+
+**Recent Unlocks**
+- Recently earned badges.
+- XP rewards.
+- Rank-up history.
+
+**Featured Badge**
+Allow the Hero to select one earned badge for display on their public profile.
+
+Use subtle animations for:
+- XP increases.
+- Badge unlocking.
+- Rank progression.
+- Achievement completion.
+
+Do not overwhelm the interface. Prioritise earned badges and show locked badges in a secondary collection section.
+
+---
+
+# 7. SINGAPORE DEMO DATA
+
+Pre-seed seven fictional Kampong Heroes across Bishan, Toa Payoh and Ang Mo Kio.
+
+Use realistic HDB-style block numbers and approximate geographic coordinates.
+
+| Hero | Estate | Primary Skill | Rating | Helps |
+|---|---|---|---:|---:|
+| Uncle Raymond | Bishan | Plumbing | 4.9 | 32 |
+| Aisha | Bishan | Digital Help | 5.0 | 18 |
+| Daniel | Toa Payoh | Wi-Fi | 4.8 | 24 |
+| Uncle Kumar | Toa Payoh | Electronics | 4.9 | 41 |
+| Marcus | Ang Mo Kio | Computer | 4.7 | 15 |
+| Mei Ling | Ang Mo Kio | Plumbing | 4.8 | 27 |
+| Hafiz | Bishan | Wi-Fi | 5.0 | 12 |
+
+All names and data are fictional and illustrative.
+
+For each Hero, include:
+- Avatar.
+- HDB block.
+- Estate.
+- Map coordinates.
+- Skills.
+- Earned badges.
+- Special achievements.
+- Hero rank.
+- XP.
+- Availability.
+- Portfolio.
+- Neighbour reviews.
+
+### Seeded progression diversity
+
+Make the seven profiles demonstrate different progression stages:
+
+- At least one beginner with Bronze badges.
+- At least two intermediate Heroes with Silver badges.
+- At least one advanced Hero with Gold badges.
+- At least one Kampong Legend.
+- At least one Hero close to their next rank.
+- At least one Hero with several locked achievements.
+
+Keep rank thresholds, completion counts and XP consistent.
+
+### Three initial help requests
+
+1. Bishan:
+   - Kitchen tap leaking.
+   - Plumbing.
+   - Urgency: Now.
+
+2. Toa Payoh:
+   - Wi-Fi signal weak in bedroom.
+   - Wi-Fi & Network.
+   - Urgency: Today.
+
+3. Ang Mo Kio:
+   - Laptop running extremely slowly.
+   - Computer & Laptop.
+   - Urgency: This Weekend.
+
+---
+
+# 8. COMMUNITY IMPACT DASHBOARD
+
+Add a small community impact section to communicate the social value of the platform.
+
+Display illustrative demo statistics:
+
+- Total neighbours helped.
+- Active Kampong Heroes.
+- Neighbourhoods covered.
+- Requests successfully completed.
+
+Use visually attractive statistic cards.
+
+Example:
+- 157 Neighbours Helped.
+- 43 Active Heroes.
+- 3 Neighbourhoods.
+- 92% Requests Fulfilled.
+
+Clearly label these as illustrative platform demo statistics.
+
+---
+
+# 9. SAFETY & TRUST
+
+Position Kampong Hero as a neighbour-to-neighbour skills-sharing platform, not a replacement for licensed contractors.
+
+Include a short safety disclaimer.
+
+For the MVP:
+- No electrical work involving live wiring.
+- No major structural or plumbing work.
+- No regulated professional services.
+- No collecting passwords, OTPs or Singpass credentials.
+- Digital assistance is guidance-only.
+- Singpass verification is simulated.
+- Do not represent fictional profiles as actually verified individuals.
+
+Add a small "Community Guidelines" section accessible from the interface.
+
+---
+
+# 10. VISUAL DESIGN SYSTEM
+
+Design inspiration:
+- Singapore Open Government Products (OGP).
+- Modern civic-tech applications.
+- Premium community marketplace interfaces.
+
+The product should feel:
+- Trustworthy.
+- Friendly.
+- Modern.
+- Distinctively Singaporean.
+- Approachable to both younger and older residents.
+
+### Colour palette
+
+- Warm white / off-white backgrounds.
+- Deep navy primary typography.
+- Singapore-inspired red for important CTAs.
+- Teal for availability and community activity.
+- Soft green for completed requests.
+- Muted grey for secondary elements.
+
+### UI characteristics
+
+- Crisp white cards.
+- Rounded corners: 12–16px.
+- Subtle shadows.
+- High-quality typography.
+- Consistent spacing.
+- Lucide icons.
+- Clear status pills.
+- Friendly microcopy.
+- Smooth drawers and modal transitions.
+- Subtle gamification animations.
+
+Avoid:
+- Generic AI dashboard appearance.
+- Excessive gradients.
+- Excessive animations.
+- Overcrowded cards.
+- Tiny text.
+- Too many competing colours.
+
+### Badge visual design
+
+Create visually distinctive badge artwork using Lucide icons, layered shapes and CSS styling.
+
+Use:
+- Bronze appearance for entry-level badges.
+- Silver appearance for intermediate badges.
+- Gold appearance for advanced badges.
+- Distinctive accent colours for special achievements.
+
+Do not rely on plain text labels alone.
+
+---
+
+# 11. DEMO MODE & INTERACTION
+
+The judges must understand the product without instructions.
+
+### Role switcher
+
+Persistent top navigation:
+
+[ Resident View ] [ Hero Dashboard ]
+
+Switching roles must not reset data.
+
+### Notifications
+
+Show simulated notifications for:
+- New help request.
+- Hero accepts request.
+- Request completed.
+- New review received.
+- Badge unlocked.
+- Rank advancement.
+
+### Reset Demo
+
+Include a Reset Demo option in a secondary menu.
+
+It must restore the original seed dataset and clear demo-generated changes.
+
+### Persistence
+
+Use LocalStorage to preserve:
+- Request records.
+- Request statuses.
+- Hero availability.
+- XP.
+- Ranks.
+- Badges.
+- Achievement progress.
+- Portfolio additions.
+- Reviews.
+
+Ensure both roles read from the same underlying state.
+
+---
+
+# 12. REQUIRED THREE-MINUTE HACKATHON DEMO
+
+The application must support this scenario without refreshing the page.
+
+### Scene 1 — Resident
+
+1. Open Resident View.
+2. See nearby Heroes on the Singapore map.
+3. Filter by Plumbing.
+4. Open Uncle Raymond's profile.
+5. Review his skills, rank and portfolio.
+6. Click Request This Hero.
+7. Submit a kitchen tap leakage request.
+
+### Scene 2 — Hero
+
+8. Switch to Hero Dashboard.
+9. See the incoming request.
+10. Click Accept.
+11. Observe request status change.
+12. Mark the task Completed.
+13. Show updated XP, neighbours helped and badge progress.
+
+### Scene 3 — Resident
+
+14. Switch back to Resident View.
+15. See the completed request.
+16. Leave a five-star review.
+17. Show updated Hero reputation.
+
+### Scene 4 — Gamification
+
+18. Open My Achievements.
+19. Show skill badge progression.
+20. Show current rank and next-rank progress.
+21. Show earned and locked special achievement badges.
+
+This sequence must work with the seeded demo data.
+
+---
+
+# 13. DEFINITION OF DONE
+
+Verify all of the following:
+
+### Core application
+- Application launches on Replit.
+- Public deployment works.
+- Role switching works.
+- Seed data loads correctly.
+- Reset Demo works.
+
+### Map and discovery
+- Seven Heroes appear on map.
+- Map markers and cards synchronise.
+- Category filters work.
+- Availability filter works.
+- Sorting works.
+
+### Profiles
+- Hero profiles display all relevant information.
+- Skill badges display correctly.
+- Rank and XP progress display correctly.
+- Portfolio is visible.
+
+### Request lifecycle
+- Resident can create requests.
+- Matching results appear.
+- Hero can accept or decline requests.
+- Requests synchronise between both views.
+- Hero can complete requests.
+- Reviews can be submitted.
+
+### Gamification
+- XP updates correctly.
+- Seven ranks work.
+- Fifteen skill badges work.
+- Ten special achievements work.
+- Duplicate XP awards are prevented.
+- Featured badges can be selected.
+- Locked and unlocked badges display correctly.
+
+### User experience
+- Mobile layout works.
+- Buttons are functional.
+- Drawers and modals work.
+- No broken navigation.
+- LocalStorage persists data.
+- No dead-end interactions.
+
+---
+
+# 14. EXECUTION PRIORITIES
+
+Build in this order.
+
+**P0 — Essential working MVP**
+1. App structure.
+2. Resident / Hero role switcher.
+3. Seed data.
+4. Interactive map.
+5. Hero cards and profiles.
+6. Request creation.
+7. Hero acceptance.
+8. Request completion.
+9. Cross-view synchronisation.
+
+**P1 — Gamification**
+1. XP engine.
+2. Seven rank tiers.
+3. Fifteen skill badges.
+4. Ten achievement badges.
+5. Achievement dashboard.
+
+**P2 — Polish**
+1. Community impact.
+2. Notifications.
+3. Portfolio management.
+4. Responsive layouts.
+5. Animations.
+6. Empty states and error handling.
+
+If time becomes limited, prioritize a working end-to-end request lifecycle over decorative features or additional animations.
+
+Do not over-engineer the application.
+
+Start building immediately. Complete the functional core first, then implement gamification, then refine the visual experience.
+
+Before finishing, test the complete Resident → Hero → Resident demonstration scenario.
+
+The final result must be a polished, interactive and deployable Kampong Hero MVP, not a static mockup.

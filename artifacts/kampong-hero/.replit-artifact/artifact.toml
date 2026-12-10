@@ -1,0 +1,28 @@
+kind = "web"
+previewPath = "/"
+title = "Kampong Hero"
+description = "Singapore's neighbourhood micro-help marketplace connecting HDB residents with trusted local Heroes for everyday practical tasks, complete with an interactive Singapore neighbourhood map, end-to-end help request matching workflow, and Hero gamification."
+version = "1.0.0"
+id = "artifacts/kampong-hero"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 20521
+
+[services.development]
+run = "pnpm --filter @workspace/kampong-hero run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/kampong-hero", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/kampong-hero/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "20521"
+BASE_PATH = "/"
